@@ -54,26 +54,18 @@ go mod tidy
 
 **2 — Run in-memory mode (no Redis needed)**
 
-In `main.go`, use `NewMultiLimiter`:
-
-```go
-rl := limiter.NewMultiLimiter(5, 10*time.Second)
-```
-
 ```bash
 go run .
 ```
+
+With no `REDIS_URL` set, `main.go` uses the in-memory `NewMultiLimiter`.
 
 **3 — Run in distributed mode (Redis)**
 
-In `main.go`, use `NewRedisLimiter`:
-
-```go
-rl := limiter.NewRedisLimiter("rediss://default:password@host.upstash.io:6379", 5, 10*time.Second)
-```
+Put your Redis connection URL in the `REDIS_URL` environment variable. Never paste it into the code: anyone who can read the repository can use it.
 
 ```bash
-go run .
+REDIS_URL="rediss://default:<password>@<host>.upstash.io:6379" go run .
 ```
 
 ---
